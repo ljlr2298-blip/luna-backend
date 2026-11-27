@@ -17,10 +17,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<!-- ✅ MAPBOX GL JS -->
 <script src='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js'></script>
 <link href='https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css' rel='stylesheet' />
-<!-- ✅ MAPBOX GEOCODER -->
 <script src='https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js'></script>
 <link rel='stylesheet' href='https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css' type='text/css' />
 <style>
@@ -34,7 +32,6 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; back
 @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.05); opacity: 0.9; } }
 @keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 @keyframes slideInRight { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
-@keyframes pulseRing { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
 .btn { width: 100%; padding: 16px; border-radius: var(--radius-md); border: none; font-weight: 600; cursor: pointer; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-size: 14px; margin-bottom: 10px; position: relative; overflow: hidden; letter-spacing: 0.3px; -webkit-user-select: none; user-select: none; }
 .btn:active { transform: scale(0.96); opacity: 0.9; }
 .btn-primary { background: var(--accent-gradient); color: #fff; box-shadow: var(--shadow-accent); }
@@ -190,69 +187,16 @@ h1, h2, h3 { background: var(--accent-gradient); -webkit-background-clip: text; 
 .busca-box { margin-top: 16px; background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 14px; text-align: left; }
 .live-indicator { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); border: 2px solid #10b981; border-radius: var(--radius-sm); padding: 8px 12px; margin-top: 8px; font-size: 11px; font-weight: 700; color: #166534; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .live-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; animation: pulse 1.5s infinite; }
-/* ✅ ESTILOS PARA MAPBOX GEOCODER - MISMO TAMAÑO QUE LOS DEMÁS INPUTS */
-.mapbox-container .mapboxgl-ctrl-geocoder {
-min-width: 100% !important;
-max-width: 100% !important;
-width: 100% !important;
-border-radius: var(--radius-sm) !important;
-border: 2px solid var(--border) !important;
-box-shadow: none !important;
-font-family: 'Inter', sans-serif !important;
-background: var(--bg) !important;
-font-size: 16px !important;
-margin-bottom: 0 !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder input {
-font-size: 16px !important;
-padding: 14px 16px 14px 44px !important;
-font-family: 'Inter', sans-serif !important;
-color: var(--text) !important;
-background: var(--bg) !important;
-height: auto !important;
-min-height: 48px !important;
-width: 100% !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder input::placeholder {
-color: var(--text-muted) !important;
-font-size: 16px !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder:focus-within {
-border-color: var(--accent) !important;
-box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
-background: #fff !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder input:focus {
-background: #fff !important;
-}
-/* Lupa a la izquierda */
-.mapbox-container .mapboxgl-ctrl-geocoder .mapboxgl-ctrl-geocoder--icon {
-left: 12px !important;
-right: auto !important;
-top: 14px !important;
-width: 20px !important;
-height: 20px !important;
-}
-/* Botón de limpiar (X) a la derecha */
-.mapbox-container .mapboxgl-ctrl-geocoder .mapboxgl-ctrl-geocoder--button {
-right: 8px !important;
-left: auto !important;
-top: 10px !important;
-}
-/* Sugerencias de autocompletado */
-.mapbox-container .mapboxgl-ctrl-geocoder--suggestion {
-font-family: 'Inter', sans-serif !important;
-font-size: 14px !important;
-padding: 10px 16px !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder--suggestion-title {
-font-size: 14px !important;
-font-weight: 600 !important;
-}
-.mapbox-container .mapboxgl-ctrl-geocoder--suggestion-address {
-font-size: 12px !important;
-color: var(--text-muted) !important;
-}
+.mapbox-container .mapboxgl-ctrl-geocoder { min-width: 100% !important; max-width: 100% !important; width: 100% !important; border-radius: var(--radius-sm) !important; border: 2px solid var(--border) !important; box-shadow: none !important; font-family: 'Inter', sans-serif !important; background: var(--bg) !important; font-size: 16px !important; margin-bottom: 0 !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder input { font-size: 16px !important; padding: 14px 16px 14px 44px !important; font-family: 'Inter', sans-serif !important; color: var(--text) !important; background: var(--bg) !important; height: auto !important; min-height: 48px !important; width: 100% !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder input::placeholder { color: var(--text-muted) !important; font-size: 16px !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder:focus-within { border-color: var(--accent) !important; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important; background: #fff !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder input:focus { background: #fff !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder .mapboxgl-ctrl-geocoder--icon { left: 12px !important; right: auto !important; top: 14px !important; width: 20px !important; height: 20px !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder .mapboxgl-ctrl-geocoder--button { right: 8px !important; left: auto !important; top: 10px !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder--suggestion { font-family: 'Inter', sans-serif !important; font-size: 14px !important; padding: 10px 16px !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder--suggestion-title { font-size: 14px !important; font-weight: 600 !important; }
+.mapbox-container .mapboxgl-ctrl-geocoder--suggestion-address { font-size: 12px !important; color: var(--text-muted) !important; }
 @media (max-width: 480px) { .admin-status-filters { gap: 6px; } .status-filter-btn { padding: 10px 4px; font-size: 9px; } .filter-icon { font-size: 16px; } .card.pedido-admin { padding: 12px; margin-bottom: 8px; } .fab-refresh { width: 48px; height: 48px; } }
 </style>
 </head>
@@ -266,6 +210,8 @@ color: var(--text-muted) !important;
 <div style="margin-top: 32px; width: 200px; height: 4px; background: rgba(255,255,255,0.3); border-radius: 2px; overflow: hidden;"><div style="width: 100%; height: 100%; background: white; animation: loading 2s ease-in-out infinite;"></div></div>
 </div>
 </div>
+
+<!-- BIENVENIDA (SIN botón de repartidores) -->
 <div id="v_bienvenida" class="seccion card">
 <h1 style="font-weight: 900; letter-spacing: -1px; margin-bottom:32px; font-size: 32px;">🌙 LUNA DELIVERY</h1>
 <button class="btn btn-primary" onclick="ver('v_login')">Acceso Clientes</button>
@@ -273,6 +219,7 @@ color: var(--text-muted) !important;
 <button class="btn btn-outline" onclick="ver('v_consulta_id')">🔍 Consultar Pedido</button>
 <button class="btn btn-outline" onclick="ver('v_recuperar_password')">🔑 Recuperar Contraseña</button>
 </div>
+
 <div id="v_recuperar_password" class="seccion card">
 <h2 style="font-weight:800; margin-bottom: 24px;">🔑 Recuperar Contraseña</h2>
 <p style="font-size:12px; color:var(--text-muted); margin-bottom:18px;">Ingresa los datos de tu marca y te mostraremos tu contraseña.</p>
@@ -281,6 +228,7 @@ color: var(--text-muted) !important;
 <button class="btn btn-primary" onclick="recuperarPassword()">📲 Recuperar</button>
 <button class="btn btn-outline" onclick="ver('v_bienvenida')">Regresar</button>
 </div>
+
 <div id="v_consulta_id" class="seccion card">
 <h3 style="font-weight:800; font-size: 20px;">Consultar mi Pedido</h3>
 <p style="font-size:12px; color:var(--text-muted); margin-bottom:18px;">Ingresa tu ID de pedido para conocer el estatus.</p>
@@ -288,6 +236,7 @@ color: var(--text-muted) !important;
 <button class="btn btn-primary" onclick="consultarID()">Buscar Pedido</button>
 <button class="btn btn-outline" onclick="ver('v_bienvenida')">Regresar</button>
 </div>
+
 <div id="v_login" class="seccion card">
 <form id="form_login" autocomplete="on" onsubmit="entrar(event); return false;">
 <h2 style="font-weight:800; margin-bottom: 24px;">Iniciar Sesión</h2>
@@ -297,6 +246,64 @@ color: var(--text-muted) !important;
 <button type="button" class="btn btn-outline" onclick="ver('v_bienvenida')">Regresar</button>
 </form>
 </div>
+
+<!-- LOGIN REPARTIDOR (Vista exclusiva, accesible por URL /repartidor) -->
+<div id="v_login_repartidor" class="seccion card">
+<h2 style="font-weight:800; margin-bottom: 24px;">🛵 LUNA DELIVERY REPARTIDORES</h2>
+<p style="font-size:13px; color:var(--text-muted); margin-bottom:24px;">Bienvenido a tu espacio de trabajo</p>
+<div class="form-group"><label for="rep_tel">📱 Teléfono</label><input type="tel" id="rep_tel" placeholder="Ej: 3312345678" inputmode="numeric"></div>
+<div class="form-group"><label for="rep_pin">🔑 PIN de 4 dígitos</label><input type="password" id="rep_pin" placeholder="••••" maxlength="4" inputmode="numeric" style="text-align: center; letter-spacing: 8px; font-size: 24px !important;"></div>
+<button class="btn btn-primary" onclick="entrarRepartidor()">Ingresar</button>
+<p style="font-size:11px; color:var(--text-muted); margin-top:16px;">¿Problemas para entrar?<br>Contacta a tu administrador</p>
+<button class="btn btn-outline" onclick="ver('v_bienvenida')">← Regresar</button>
+</div>
+
+<!-- PANEL REPARTIDOR -->
+<div id="v_repartidor" class="seccion">
+<div id="tab_rep_pedidos" class="tab-content active" style="padding-bottom: 100px;">
+<div class="card" style="margin-bottom: 18px; padding: 18px;">
+<h3 style="font-weight: 900; margin-bottom: 12px;">📦 Mis Entregas</h3>
+<button class="btn btn-outline" style="margin:0; font-size: 12px; padding: 10px;" onclick="cargarPedidosRepartidor()">🔄 Actualizar Lista</button>
+</div>
+<div id="lista_pedidos_rep" style="max-width: 480px; margin: auto;"></div>
+</div>
+
+<div id="tab_rep_finanzas" class="tab-content" style="padding-bottom: 100px;">
+<div class="card" style="border-top: 5px solid var(--success);">
+<h2 style="font-weight:900; margin-bottom:18px; font-size: 22px;">💰 Mis Ganancias</h2>
+<div style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); padding: 24px; border-radius: var(--radius-md); text-align: center; margin-bottom: 18px;">
+<div style="font-size: 12px; font-weight: 700; color: #166534; text-transform: uppercase;">Ganado Hoy</div>
+<div style="font-size: 48px; font-weight: 900; color: #166534; letter-spacing: -2px;">$<span id="rep_ganado_hoy">0</span></div>
+<div style="font-size: 14px; color: #166534; font-weight: 600;"><span id="rep_entregas_hoy">0</span> entregas completadas</div>
+</div>
+<h4 style="font-size: 14px; font-weight: 800; margin-bottom: 12px;">Historial Reciente</h4>
+<div id="lista_historial_rep" style="max-height: 300px; overflow-y: auto;"></div>
+</div>
+</div>
+
+<div id="tab_rep_perfil" class="tab-content" style="padding-bottom: 100px;">
+<div class="card">
+<h2 style="font-weight:900; font-size: 22px; margin-bottom: 20px;">👤 Mi Perfil</h2>
+<div style="text-align:center; margin-bottom:20px;">
+<div class="brand-avatar" id="rep_avatar" style="width:110px; height:110px; margin:0 auto 12px auto; font-size:44px;"></div>
+<p id="rep_nombre_perfil" style="font-weight:900; font-size:20px; margin:0;"></p>
+<p id="rep_tel_perfil" style="font-size:12px; color:var(--text-muted); margin:4px 0 0 0;"></p>
+</div>
+<div class="live-indicator" style="margin-bottom: 24px;">
+<span class="live-dot"></span>
+<span>🟢 Ubicación activa (se actualiza cada 15 seg)</span>
+</div>
+<button class="btn btn-logout" onclick="salirRepartidor()">🚪 Cerrar Sesión</button>
+</div>
+</div>
+
+<div class="bottom-tabs bottom-nav-modern">
+<button class="tab-btn modern-tab active" onclick="cambiarTabRep('pedidos')"><span class="tab-icon">📦</span><span class="tab-label">Pedidos</span></button>
+<button class="tab-btn modern-tab" onclick="cambiarTabRep('finanzas')"><span class="tab-icon">💰</span><span class="tab-label">Finanzas</span></button>
+<button class="tab-btn modern-tab" onclick="cambiarTabRep('perfil')"><span class="tab-icon">👤</span><span class="tab-label">Perfil</span></button>
+</div>
+</div>
+
 <div id="v_reg" class="seccion card">
 <form id="form_registro" autocomplete="on" onsubmit="ejecutarRegistro(event); return false;">
 <h3 style="font-weight:800; font-size: 20px; margin-bottom: 20px;">Alta de Nueva Marca</h3>
@@ -311,6 +318,7 @@ color: var(--text-muted) !important;
 <button type="button" class="btn btn-outline" onclick="ver('v_bienvenida')">Cancelar</button>
 </form>
 </div>
+
 <div id="v_cambiar_password" class="seccion card">
 <h2 style="font-weight:900; font-size: 22px; margin-bottom: 24px;">🔑 Cambiar Contraseña</h2>
 <div class="form-group"><label for="cp_actual">Contraseña Actual</label><div class="password-wrapper"><input type="password" id="cp_actual"><span class="toggle-password" onclick="togglePasswordCP()"><svg viewBox="0 0 24 24" id="iconEyeCP"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></span></div></div>
@@ -319,6 +327,7 @@ color: var(--text-muted) !important;
 <button class="btn btn-success" onclick="cambiarPassword()">🔑 Actualizar Contraseña</button>
 <button class="btn btn-outline" onclick="volverAlMenu()">← Regresar</button>
 </div>
+
 <div id="v_menu" class="seccion">
 <div class="menu-container">
 <div class="menu-header">
@@ -351,6 +360,7 @@ color: var(--text-muted) !important;
 <button class="btn-logout" onclick="location.reload()"><span>🚪</span><span>Cerrar Sesión</span></button>
 </div>
 </div>
+
 <div id="v_perfil" class="seccion card">
 <h2 style="font-weight:900; font-size: 22px; margin-bottom: 20px;">🎨 Mi Perfil</h2>
 <div style="text-align:center; margin-bottom:20px;">
@@ -366,6 +376,7 @@ color: var(--text-muted) !important;
 <button class="btn btn-outline" style="margin:0;" onclick="volverAlMenu()">← Regresar</button>
 </div>
 </div>
+
 <div id="v_cot" class="seccion card">
 <h3 id="form_title" style="font-weight:900; font-size: 22px; margin-bottom: 20px;">Solicitar Envío</h3>
 <input type="hidden" id="c_fila">
@@ -387,18 +398,15 @@ color: var(--text-muted) !important;
 <select id="c_destinatario" onchange="seleccionarDestinatario()" style="background:#fff; border-color:var(--accent); font-weight:600;"><option value="">— Seleccionar destinatario —</option></select>
 <small style="font-size:10px; color:var(--text-muted); display:block; margin-top:8px;">💡 Al seleccionar, se rellenará la dirección automáticamente.</small>
 </div>
-<!-- ✅ CAMPOS OCULTOS PARA COORDENADAS DE MAPBOX -->
 <input type="hidden" id="destino_lat" value="">
 <input type="hidden" id="destino_lng" value="">
 <input type="hidden" id="destino_completo" value="">
-<!-- ✅ CONTENEDOR DEL GEOCODIFICADOR DE DESTINO -->
 <div id="grupo_destino_mapbox" class="mapbox-container">
 <div class="form-group">
 <label>📍 Buscar Dirección de Destino</label>
 <div id="geocoder-destino" style="position: relative; min-height: 50px; margin-bottom: 12px;"></div>
 <small style="font-size:10px; color:var(--text-muted); display:block; margin-top:8px;">💡 Escribe la dirección completa (calle, número, colonia)</small>
 </div>
-<!-- ✅ NUEVO CAMPO: Número Interior (solo informativo) -->
 <div class="form-group" style="margin-top: 10px;">
 <label>🏢 Número Interior</label>
 <input type="text" id="destino_interior" placeholder="Ej: Depto 302, Casa 57, Int. B" style="background: #fff;">
@@ -420,11 +428,9 @@ color: var(--text-muted) !important;
 <select id="c_proveedor" onchange="seleccionarProveedor()" style="background:#fff; border-color:#f59e0b; font-weight:600;"><option value="">— Seleccionar proveedor —</option></select>
 <small style="font-size:10px; color:#92400e; display:block; margin-top:8px;">💡 Selecciona un proveedor guardado o ingresa uno nuevo.</small>
 </div>
-<!-- ✅ CAMPOS OCULTOS PARA COORDENADAS DE ORIGEN -->
 <input type="hidden" id="origen_lat" value="">
 <input type="hidden" id="origen_lng" value="">
 <input type="hidden" id="origen_completo" value="">
-<!-- ✅ CONTENEDOR DEL GEOCODIFICADOR DE ORIGEN -->
 <div id="grupo_origen_mapbox" class="mapbox-container">
 <div class="form-group">
 <label>📍 Buscar Dirección de Recolección</label>
@@ -456,6 +462,7 @@ color: var(--text-muted) !important;
 </div>
 <button class="btn btn-outline" onclick="volverAlMenu()">Atrás</button>
 </div>
+
 <div id="v_pedidos" class="seccion">
 <div class="card" style="margin-bottom:18px; padding:18px;">
 <button class="btn btn-primary" onclick="volverAlMenu()" style="margin-bottom:18px;">← Volver</button>
@@ -476,6 +483,7 @@ color: var(--text-muted) !important;
 </div>
 <div id="list_c" style="max-width:480px; margin:auto;"></div>
 </div>
+
 <div id="v_admin" class="seccion">
 <div id="tab_pedidos" class="tab-content active">
 <div class="admin-header-card">
@@ -552,25 +560,48 @@ color: var(--text-muted) !important;
 </div>
 </div>
 </div>
+
+<!-- ========================================== -->
+<!-- TAB REPARTIDORES CON SUB-PESTAÑAS -->
+<!-- ========================================== -->
 <div id="tab_repartidores" class="tab-content">
-<div class="card" style="border-top: 5px solid var(--warning);">
-<h2 style="font-weight:900; margin-bottom:18px; font-size: 22px;">👷 Asignación de Repartidores</h2>
-<div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding: 16px; border-radius: var(--radius-md); margin-bottom: 18px; border: 2px dashed #3b82f6;">
-<h3 style="font-size: 14px; font-weight: 800; color: #1e40af; margin-bottom: 12px;">📦 Pedidos Sin Asignar</h3>
-<div id="lista_pedidos_sin_asignar"><p style="text-align:center; color:var(--text-muted); padding:24px;">Cargando...</p></div>
+  <div style="display:flex; gap:8px; margin-bottom:16px;">
+    <button id="subtab_asignacion" class="btn-filter active" onclick="cambiarSubTabRep('asignacion')">📦 Asignación</button>
+    <button id="subtab_repartidores" class="btn-filter" onclick="cambiarSubTabRep('repartidores')">👷 Repartidores</button>
+  </div>
+
+  <!-- SUB-MÓDULO 1: Asignación de Pedidos -->
+  <div id="sub_repart_asignacion">
+    <div class="card" style="border-top: 5px solid var(--warning);">
+      <h2 style="font-weight:900; margin-bottom:18px; font-size: 22px;">📦 Asignación de Pedidos</h2>
+      <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); padding: 16px; border-radius: var(--radius-md); margin-bottom: 18px; border: 2px dashed #3b82f6;">
+        <h3 style="font-size: 14px; font-weight: 800; color: #1e40af; margin-bottom: 12px;">📥 Pedidos Sin Asignar</h3>
+        <div id="lista_pedidos_sin_asignar"><p style="text-align:center; color:var(--text-muted); padding:24px;">Cargando...</p></div>
+      </div>
+      <div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 16px; border-radius: var(--radius-md); border: 2px dashed #10b981;">
+        <h3 style="font-size: 14px; font-weight: 800; color: #166534; margin-bottom: 12px;">✅ Pedidos Asignados</h3>
+        <div id="lista_pedidos_asignados"><p style="text-align:center; color:var(--text-muted); padding:24px;">Cargando...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB-MÓDULO 2: Gestión de Repartidores -->
+  <div id="sub_repart_repartidores" style="display:none;">
+    <div class="card" style="border-top: 5px solid var(--accent);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h2 style="font-weight:900; font-size: 22px; margin:0;">👷 Gestión de Repartidores</h2>
+        <button class="btn btn-primary" style="width:auto; margin:0; padding:12px 18px; font-size:12px;" onclick="abrirModalNuevoRepartidor()">➕ Nuevo</button>
+      </div>
+      <div id="lista_repartidores_gestion"><p style="text-align:center; color:var(--text-muted); padding:24px;">Cargando...</p></div>
+    </div>
+  </div>
 </div>
-<div style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); padding: 16px; border-radius: var(--radius-md); border: 2px dashed #10b981;">
-<h3 style="font-size: 14px; font-weight: 800; color: #166534; margin-bottom: 12px;">✅ Pedidos Asignados</h3>
-<div id="lista_pedidos_asignados"><p style="text-align:center; color:var(--text-muted); padding:24px;">Cargando...</p></div>
-</div>
-</div>
-</div>
+
 <div id="tab_mas" class="tab-content">
 <div class="card" style="border-top: 5px solid var(--text-muted);">
 <h2 style="font-weight:900; margin-bottom:18px; font-size: 22px;">⚙️ Opciones</h2>
 <button class="btn" id="btn_gps_global" style="background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); color:#fff;" onclick="activarGPSGlobal()">🛰️ Activar GPS Global</button>
 <div id="gps_status" style="font-size:11px; color:var(--danger); font-weight:700; text-align:left; margin-bottom:18px;">⚠️ GPS Inactivo</div>
-<!-- ✅ NUEVO BOTÓN PARA PROBAR NOTIFICACIONES -->
 <button class="btn btn-outline" onclick="probarNotificacionManual()">🔔 Activar / Probar Notificaciones Push</button>
 <button class="btn btn-outline" onclick="mostrarInstruccionesInstalacion()">📲 Agregar a Pantalla de Inicio</button>
 <button class="btn btn-outline" onclick="ver('v_bienvenida'); location.reload();">🚪 Cerrar Sesión</button>
@@ -614,6 +645,37 @@ color: var(--text-muted) !important;
 <button class="fab-refresh" onclick="cargarAdmin()">
 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
 </button>
+
+<!-- MODAL NUEVO REPARTIDOR -->
+<div id="modal_nuevo_repartidor" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="font-weight:900; margin-bottom:18px; font-size: 20px;">➕ Nuevo Repartidor</h3>
+    <div class="form-group">
+      <label>Nombre Completo</label>
+      <input type="text" id="nuevo_rep_nombre" placeholder="Ej: Juan Pérez García">
+    </div>
+    <div class="form-group">
+      <label>Teléfono (WhatsApp)</label>
+      <input type="tel" id="nuevo_rep_telefono" placeholder="Ej: 3312345678" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label>🔑 PIN Generado Automáticamente</label>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <input type="text" id="nuevo_rep_pin" readonly style="text-align:center; letter-spacing:8px; font-size:24px; font-weight:900; color:var(--accent); background:#f1f5f9;">
+        <button class="btn btn-outline" style="width:auto; margin:0; padding:12px;" onclick="generarPIN()">🎲</button>
+      </div>
+      <small style="font-size:10px; color:var(--text-muted); display:block; margin-top:6px;">💡 Se genera automáticamente, pero puedes cambiarlo.</small>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:18px;">
+      <button class="btn btn-primary" onclick="guardarNuevoRepartidor()">💾 Crear</button>
+      <button class="btn btn-outline" onclick="cerrarModalNuevoRepartidor()">Cancelar</button>
+    </div>
+    <p style="font-size:11px; color:var(--text-muted); margin-top:16px; text-align:center;">
+      ℹ️ Al crear, se abrirá WhatsApp con el mensaje listo para enviarle su PIN.
+    </p>
+  </div>
+</div>
+
 <div id="modal_rango" class="modal-overlay">
 <div class="modal-content">
 <h3 style="font-weight:900; margin-bottom:18px; font-size: 20px;">📆 Rango Personalizado</h3>
@@ -626,6 +688,7 @@ color: var(--text-muted) !important;
 </div>
 </div>
 </div>
+
 <div id="v_rastreo" class="seccion card">
 <h2 style="font-weight:900; letter-spacing:-0.5px; margin-bottom:6px; font-size: 22px;">🛰️ Rastreo de Envío</h2>
 <button class="btn btn-outline" style="margin-bottom:18px;" onclick="ver('v_consulta_id')">← Buscar otro pedido</button>
@@ -663,6 +726,7 @@ color: var(--text-muted) !important;
 <p style="font-size:13px; color:var(--text-muted);">Tu paquete ha sido llevado a su destino con éxito. Gracias por tu confianza en Luna Delivery.</p>
 </div>
 </div>
+
 <div id="modal_bloqueo_deuda" class="modal-overlay">
 <div class="modal-content" style="text-align: center; border-top: 5px solid var(--danger);">
 <div style="font-size: 64px; margin-bottom: 16px;">⚠️</div>
@@ -680,6 +744,7 @@ Para crear nuevos envíos, es necesario regularizar tu cuenta.
 <button class="btn btn-primary" onclick="cerrarModalBloqueo()" style="margin-bottom: 10px;">ENTENDIDO</button>
 </div>
 </div>
+
 <div id="modal_error_validacion" class="modal-overlay">
 <div class="modal-content" style="text-align: center; border-top: 5px solid var(--warning);">
 <div style="font-size: 64px; margin-bottom: 16px;">⚠️</div>
@@ -695,11 +760,7 @@ Para confirmar el pedido es necesario completar los siguientes campos obligatori
 </div>
 </div>
 
-<!-- ========================================== -->
-<!-- SCRIPTS PRINCIPALES (Sin modificar tu cimiento) -->
-<!-- ========================================== -->
 <script>
-// ✅ CONFIGURACIÓN DE MAPBOX
 mapboxgl.accessToken = 'pk.eyJ1IjoibGpsci0yMjk4IiwiYSI6ImNtdzVoNW5mOTA4bGkyeHBwM2R2d3hrNzMifQ.s_08G28bphByeekVHTrXgA';
 if (typeof mapboxgl === 'undefined') { console.error('❌ Mapbox GL JS no está cargado'); } else { console.log('✅ Mapbox GL JS cargado correctamente'); }
 if (typeof MapboxGeocoder === 'undefined') { console.error('❌ MapboxGeocoder no está cargado'); } else { console.log('✅ MapboxGeocoder cargado correctamente'); }
@@ -718,6 +779,9 @@ let ultimaActualizacion = null;
 let intervaloActualizacion = null;
 let geocoderDestino = null;
 let geocoderOrigen = null;
+let repartidorIdActual = null;
+let repartidorNombreActual = "";
+let intervaloUbicacionRep = null;
 
 function gs(func, ...args) {
 let url = '/api/' + func;
@@ -952,7 +1016,7 @@ tabElement.classList.add('active');
 if (tabNombre === 'pedidos') cargarAdmin();
 else if (tabNombre === 'finanzas') cargarFinanzasSemana();
 else if (tabNombre === 'cobros') { marcasCobrosCache = []; cargarPendientes(); }
-else if (tabNombre === 'repartidores') cargarAsignacionRepartidores();
+else if (tabNombre === 'repartidores') { cambiarSubTabRep('asignacion'); cargarAsignacionRepartidores(); }
 }
 const tabs = ['pedidos', 'finanzas', 'cobros', 'repartidores', 'mas'];
 const index = tabs.indexOf(tabNombre);
@@ -978,6 +1042,9 @@ else if (modo === "admin") {
 ver('v_admin');
 try { cambiarTab('pedidos'); } catch(e) { console.error('❌ Error cambiarTab:', e); }
 try { verificarGPSAlCargar(); } catch(e) { console.error('❌ Error GPS:', e); }
+}
+else if (modo === "repartidor") {
+ver('v_login_repartidor');
 }
 else {
 ver('v_bienvenida');
@@ -1273,7 +1340,7 @@ if (!isNaN(res.precio) || res.precio == 90) document.getElementById('btn_g').dis
 
 async function guardar() {
 const camposFaltantes = [];
-if (tipoServicioActual === 'enviar') { if (!document.getElementById('destino_completo').value) camposFaltantes.push('Dirección de Destino'); } 
+if (tipoServicioActual === 'enviar') { if (!document.getElementById('destino_completo').value) camposFaltantes.push('Dirección de Destino'); }
 else { if (!document.getElementById('origen_completo').value) camposFaltantes.push('Dirección de Recolección'); }
 const telReceptor = document.getElementById('c_tel').value.trim();
 if (!telReceptor) { camposFaltantes.push('Teléfono Receptor'); }
@@ -1514,8 +1581,8 @@ const estadoPago = p.estadoPago || "Pendiente";
 const badgePago = (estadoPago === "Pendiente") ? '<span class="pago-badge pago-pend">⏳ Pendiente</span>' : '<span class="pago-badge pago-ok">✅ Pagado</span>';
 const statusBadge = p.status === 'Entregado' ? '<span class="status-badge entr">Entregado</span>' : (p.status === 'Cancelado' ? '<span class="status-badge cancel">Cancelado</span>' : '<span class="status-badge pend">' + p.status + '</span>');
 let btnIniciar;
-if (p.status === "En Entrega") { btnIniciar = '<button class="btn" style="padding:12px; margin:0; font-size:11px; background:var(--danger-gradient); color:#fff;" onclick="detenerEntrega(' + p.fila + ')">⏸️ Detener Entrega</button>'; } 
-else if (p.status === "Cancelado") { btnIniciar = '<button class="btn" style="padding:12px; margin:0; font-size:11px; background:var(--danger-gradient); color:#fff;" disabled>🚫 Cancelado</button>'; } 
+if (p.status === "En Entrega") { btnIniciar = '<button class="btn" style="padding:12px; margin:0; font-size:11px; background:var(--danger-gradient); color:#fff;" onclick="detenerEntrega(' + p.fila + ')">⏸️ Detener Entrega</button>'; }
+else if (p.status === "Cancelado") { btnIniciar = '<button class="btn" style="padding:12px; margin:0; font-size:11px; background:var(--danger-gradient); color:#fff;" disabled>🚫 Cancelado</button>'; }
 else { btnIniciar = '<button class="btn" style="padding:12px; margin:0; font-size:11px; background:var(--accent-gradient); color:#fff;" onclick="iniciarEntrega(' + p.fila + ')">🛵 Iniciar Entrega</button>'; }
 const tipoBadge = (p.tipoServicio === 'recibir') ? '<span class="tipo-badge tipo-recibir">📥 Recibir</span>' : '<span class="tipo-badge tipo-enviar">📤 Enviar</span>';
 const contenidoDireccion = (p.tipoServicio === 'recibir' && p.direccionProveedor) ? '<div class="ruta-2-puntos" style="margin: 12px 0;"><div class="punto"><div class="punto-titulo">📍 Punto A - Recolección</div><div class="punto-direccion">' + p.direccionProveedor + '</div></div><div class="flecha">⬇️</div><div class="punto" style="border-left-color: var(--success);"><div class="punto-titulo" style="color: #166534;">🏪 Punto B - Tienda</div><div class="punto-direccion">' + p.destino + '</div></div></div>' : '<p style="margin:0 0 6px 0;"><b>📍 Destino:</b> ' + p.destino + ' (' + p.km + ' KM)</p>';
@@ -1552,7 +1619,7 @@ loading(true);
 try {
 const res = await gs('detenerEntrega', fila);
 loading(false);
-if (res.exito) { showToast('✅ ' + res.mensaje, 'success'); cargarAdmin(); } 
+if (res.exito) { showToast('✅ ' + res.mensaje, 'success'); cargarAdmin(); }
 else { showToast('⚠️ ' + (res.error || res.mensaje), 'error'); }
 } catch (e) { loading(false); showToast('❌ Error al detener entrega', 'error'); }
 }
@@ -1584,7 +1651,7 @@ let emojiStatus = "📦", textoStatus = "En preparación";
 if (p.status === "En Entrega") { emojiStatus = "🛵"; textoStatus = "En ruta a tu domicilio"; }
 else if (p.status === "Entregado") { emojiStatus = "✅"; textoStatus = "Entregado"; }
 else if (p.status === "Cancelado") { emojiStatus = "❌"; textoStatus = "Cancelado"; }
-const msg = "🌙 *LUNA DELIVERY* 🌙\n━━━━━━━━━━━━━━\n📦 *Pedido:* " + idParaMostrar + "\n🏪 *Marca:* " + p.marca + "\n👤 *Recibe:* " + p.recibe + "\n" + emojiStatus + " *Estatus:* " + textoStatus + "\n━━━━━━━━━━━━━━\n📍 *Rastrea tu pedido en vivo:*\n🔗 " + linkPedido + "\n¡Gracias por elegirnos! 💜";
+const msg = "🌙 *LUNA DELIVERY* 🌙\n━━━━━━━━━━━━━━\n📦 *Pedido:* " + idParaMostrar + "\n🏪 *Marca:* " + p.marca + "\n👤 *Recibe:* " + p.recibe + "\n" + emojiStatus + " *Estatus:* " + textoStatus + "\n━━━━━━━━━━━━━━\n📍 *Rastrea tu pedido en vivo:*\n🔗 " + linkPedido + "\n⚠️ Cualquier duda o problema, comunícate directamente con nosotros:\n📞 33 1171 6677\n¡Gracias por elegirnos! 💜";
 window.open("https://api.whatsapp.com/send?phone=52" + String(p.celular || '').replace(/\D/g, '') + "&text=" + encodeURIComponent(msg), '_blank');
 } catch (e) { showToast('Error al generar link', 'error'); }
 }
@@ -1995,76 +2062,443 @@ else if (diff < 0 && indexActual > 0) cambiarTab(tabs[indexActual - 1]);
 function vibrar() { if (navigator.vibrate) navigator.vibrate(50); }
 document.addEventListener('click', e => { if (e.target.closest('.btn')) vibrar(); });
 
+// ==========================================
+// SUB-PESTAÑAS DE REPARTIDORES
+// ==========================================
+let subTabRepActual = 'asignacion';
+
+function cambiarSubTabRep(subtab) {
+  subTabRepActual = subtab;
+  document.getElementById('subtab_asignacion').classList.toggle('active', subtab === 'asignacion');
+  document.getElementById('subtab_repartidores').classList.toggle('active', subtab === 'repartidores');
+  document.getElementById('sub_repart_asignacion').style.display = subtab === 'asignacion' ? 'block' : 'none';
+  document.getElementById('sub_repart_repartidores').style.display = subtab === 'repartidores' ? 'block' : 'none';
+  
+  if (subtab === 'repartidores') cargarListaRepartidoresGestion();
+  if (subtab === 'asignacion') cargarAsignacionRepartidores();
+}
+
+// ==========================================
+// ASIGNACIÓN DE REPARTIDORES
+// ==========================================
 async function cargarAsignacionRepartidores() {
-loading(true);
-try { repartidoresCache = await gs('getListaRepartidores'); await cargarPedidosParaAsignar(); } catch (e) { loading(false); showToast('Error al cargar repartidores', 'error'); }
+  loading(true);
+  try { repartidoresCache = await gs('getListaRepartidores'); await cargarPedidosParaAsignar(); } catch (e) { loading(false); showToast('Error al cargar repartidores', 'error'); }
 }
 
 async function cargarPedidosParaAsignar() {
-try {
-const pedidos = await gs('getPedidos', "", "admin");
-loading(false);
-const pedidosActivos = pedidos.filter(p => p.status !== 'Entregado' && p.status !== 'Cancelado');
-const sinAsignar = pedidosActivos.filter(p => !p.repartidor || p.repartidor === "");
-const asignados = pedidosActivos.filter(p => p.repartidor && p.repartidor !== "");
-let htmlSinAsignar = '';
-if (sinAsignar.length === 0) htmlSinAsignar = '<p style="text-align:center; color:var(--text-muted); padding:24px;">🎉 No hay pedidos sin asignar</p>';
-else sinAsignar.forEach(p => { htmlSinAsignar += crearCardPedidoAsignable(p); });
-document.getElementById('lista_pedidos_sin_asignar').innerHTML = htmlSinAsignar;
-let htmlAsignados = '';
-if (asignados.length === 0) htmlAsignados = '<p style="text-align:center; color:var(--text-muted); padding:24px;">No hay pedidos asignados</p>';
-else asignados.forEach(p => { htmlAsignados += crearCardPedidoAsignado(p); });
-document.getElementById('lista_pedidos_asignados').innerHTML = htmlAsignados;
-} catch (e) { loading(false); showToast('Error al cargar pedidos', 'error'); }
+  try {
+    const pedidos = await gs('getPedidos', "", "admin");
+    loading(false);
+    const pedidosActivos = pedidos.filter(p => p.status !== 'Entregado' && p.status !== 'Cancelado');
+    const sinAsignar = pedidosActivos.filter(p => !p.repartidor || p.repartidor === "");
+    const asignados = pedidosActivos.filter(p => p.repartidor && p.repartidor !== "");
+    let htmlSinAsignar = '';
+    if (sinAsignar.length === 0) htmlSinAsignar = '<p style="text-align:center; color:var(--text-muted); padding:24px;">🎉 No hay pedidos sin asignar</p>';
+    else sinAsignar.forEach(p => { htmlSinAsignar += crearCardPedidoAsignable(p); });
+    document.getElementById('lista_pedidos_sin_asignar').innerHTML = htmlSinAsignar;
+    let htmlAsignados = '';
+    if (asignados.length === 0) htmlAsignados = '<p style="text-align:center; color:var(--text-muted); padding:24px;">No hay pedidos asignados</p>';
+    else asignados.forEach(p => { htmlAsignados += crearCardPedidoAsignado(p); });
+    document.getElementById('lista_pedidos_asignados').innerHTML = htmlAsignados;
+  } catch (e) { loading(false); showToast('Error al cargar pedidos', 'error'); }
 }
 
 function crearCardPedidoAsignable(p) {
-let opciones = '<option value="">— Seleccionar repartidor —</option>';
-repartidoresCache.forEach(r => { if (r.activo) opciones += '<option value="' + r.id + '">' + r.nombre + '</option>'; });
-const idMostrar = p.idPedido || p.token || 'Sin ID';
-const destinoCorto = p.destino ? p.destino.substring(0, 60) : '';
-return '<div class="card" style="text-align:left; font-size:12px; margin-bottom:12px; border-left: 4px solid var(--warning);"><div style="display:flex; justify-content:space-between; margin-bottom:8px;"><div><strong>' + idMostrar + '</strong><br><span style="color:var(--text-muted);">' + p.marca + '</span></div><span style="font-weight:800; color:var(--accent);">$' + p.precio + '</span></div><p style="margin:0 0 8px 0; font-size:11px;"><b>📍 Destino:</b> ' + destinoCorto + '...</p><p style="margin:0 0 8px 0; font-size:11px;"><b>👤 Recibe:</b> ' + p.recibe + '</p><select onchange="asignarRepartidor(' + p.fila + ', this.value)" style="width:100%; padding:10px; border-radius:8px; border:2px solid var(--border); margin-top:8px; font-size:12px;">' + opciones + '</select></div>';
+  let opciones = '<option value="">— Seleccionar repartidor —</option>';
+  repartidoresCache.forEach(r => { if (r.activo) opciones += '<option value="' + r.id + '">' + r.nombre + '</option>'; });
+  const idMostrar = p.idPedido || p.token || 'Sin ID';
+  const destinoCorto = p.destino ? p.destino.substring(0, 60) : '';
+  return '<div class="card" style="text-align:left; font-size:12px; margin-bottom:12px; border-left: 4px solid var(--warning);"><div style="display:flex; justify-content:space-between; margin-bottom:8px;"><div><strong>' + idMostrar + '</strong><br><span style="color:var(--text-muted);">' + p.marca + '</span></div><span style="font-weight:800; color:var(--accent);">$' + p.precio + '</span></div><p style="margin:0 0 8px 0; font-size:11px;"><b>📍 Destino:</b> ' + destinoCorto + '...</p><p style="margin:0 0 8px 0; font-size:11px;"><b>👤 Recibe:</b> ' + p.recibe + '</p><select onchange="asignarRepartidor(' + p.fila + ', this.value)" style="width:100%; padding:10px; border-radius:8px; border:2px solid var(--border); margin-top:8px; font-size:12px;">' + opciones + '</select></div>';
 }
 
 function crearCardPedidoAsignado(p) {
-let nombreRepartidor = 'Sin nombre';
-const rep = repartidoresCache.find(r => r.id === p.repartidor);
-if (rep) nombreRepartidor = rep.nombre;
-const idMostrar = p.idPedido || p.token || 'Sin ID';
-const destinoCorto = p.destino ? p.destino.substring(0, 60) : '';
-let opcionesReasignar = '<option value="' + p.repartidor + '">' + nombreRepartidor + ' (actual)</option><option value="">— Quitar asignación —</option>';
-repartidoresCache.forEach(r => { if (r.activo && r.id !== p.repartidor) opcionesReasignar += '<option value="' + r.id + '">' + r.nombre + '</option>'; });
-return '<div class="card" style="text-align:left; font-size:12px; margin-bottom:12px; border-left: 4px solid var(--success);"><div style="display:flex; justify-content:space-between; margin-bottom:8px;"><div><strong>' + idMostrar + '</strong><br><span style="color:var(--text-muted);">' + p.marca + '</span></div><span style="font-weight:800; color:var(--accent);">$' + p.precio + '</span></div><p style="margin:0 0 8px 0; font-size:11px;"><b>📍 Destino:</b> ' + destinoCorto + '...</p><p style="margin:0 0 8px 0; font-size:11px;"><b>👤 Recibe:</b> ' + p.recibe + '</p><div style="background:var(--bg); padding:8px; border-radius:6px; margin-top:8px;"><span style="font-size:10px; color:var(--text-muted);">Asignado a:</span><br><strong style="color:var(--success); font-size:13px;">👤 ' + nombreRepartidor + '</strong></div><div style="margin-top:12px;"><label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🔄 Reasignar o quitar:</label><select onchange="reasignarPedido(' + p.fila + ', this.value)" style="width:100%; padding:10px; border-radius:8px; border:2px solid var(--border); font-size:12px;">' + opcionesReasignar + '</select></div></div>';
+  let nombreRepartidor = 'Sin nombre';
+  const rep = repartidoresCache.find(r => r.id === p.repartidor);
+  if (rep) nombreRepartidor = rep.nombre;
+  const idMostrar = p.idPedido || p.token || 'Sin ID';
+  const destinoCorto = p.destino ? p.destino.substring(0, 60) : '';
+  let opcionesReasignar = '<option value="' + p.repartidor + '">' + nombreRepartidor + ' (actual)</option><option value="">— Quitar asignación —</option>';
+  repartidoresCache.forEach(r => { if (r.activo && r.id !== p.repartidor) opcionesReasignar += '<option value="' + r.id + '">' + r.nombre + '</option>'; });
+  return '<div class="card" style="text-align:left; font-size:12px; margin-bottom:12px; border-left: 4px solid var(--success);"><div style="display:flex; justify-content:space-between; margin-bottom:8px;"><div><strong>' + idMostrar + '</strong><br><span style="color:var(--text-muted);">' + p.marca + '</span></div><span style="font-weight:800; color:var(--accent);">$' + p.precio + '</span></div><p style="margin:0 0 8px 0; font-size:11px;"><b>📍 Destino:</b> ' + destinoCorto + '...</p><p style="margin:0 0 8px 0; font-size:11px;"><b>👤 Recibe:</b> ' + p.recibe + '</p><div style="background:var(--bg); padding:8px; border-radius:6px; margin-top:8px;"><span style="font-size:10px; color:var(--text-muted);">Asignado a:</span><br><strong style="color:var(--success); font-size:13px;">👤 ' + nombreRepartidor + '</strong></div><div style="margin-top:12px;"><label style="font-size:10px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:6px;">🔄 Reasignar o quitar:</label><select onchange="reasignarPedido(' + p.fila + ', this.value)" style="width:100%; padding:10px; border-radius:8px; border:2px solid var(--border); font-size:12px;">' + opcionesReasignar + '</select></div></div>';
 }
 
 async function asignarRepartidor(fila, idRepartidor) {
-if (!idRepartidor) return;
-const ok = await showConfirm('¿Asignar este pedido al repartidor seleccionado?');
-if (!ok) { cargarAsignacionRepartidores(); return; }
-loading(true);
-try { const res = await gs('asignarPedidoRepartidor', fila, idRepartidor); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
+  if (!idRepartidor) return;
+  const ok = await showConfirm('¿Asignar este pedido al repartidor seleccionado?');
+  if (!ok) { cargarAsignacionRepartidores(); return; }
+  loading(true);
+  try { const res = await gs('asignarPedidoRepartidor', fila, idRepartidor); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
 }
 
 async function reasignarPedido(fila, nuevoId) {
-const pedidoActual = pedidosCache.find(p => p.fila === fila);
-if (pedidoActual && pedidoActual.repartidor === nuevoId) return;
-if (nuevoId === "" || nuevoId === "null") {
-const ok = await showConfirm('¿Quitar la asignación de este pedido?');
-if (!ok) { cargarAsignacionRepartidores(); return; }
-loading(true);
-try { const res = await gs('quitarAsignacionRepartidor', fila); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
-} else {
-const ok = await showConfirm('¿Reasignar este pedido a otro repartidor?');
-if (!ok) { cargarAsignacionRepartidores(); return; }
-loading(true);
-try { const res = await gs('asignarPedidoRepartidor', fila, nuevoId); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
+  const pedidoActual = pedidosCache.find(p => p.fila === fila);
+  if (pedidoActual && pedidoActual.repartidor === nuevoId) return;
+  if (nuevoId === "" || nuevoId === "null") {
+    const ok = await showConfirm('¿Quitar la asignación de este pedido?');
+    if (!ok) { cargarAsignacionRepartidores(); return; }
+    loading(true);
+    try { const res = await gs('quitarAsignacionRepartidor', fila); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
+  } else {
+    const ok = await showConfirm('¿Reasignar este pedido a otro repartidor?');
+    if (!ok) { cargarAsignacionRepartidores(); return; }
+    loading(true);
+    try { const res = await gs('asignarPedidoRepartidor', fila, nuevoId); loading(false); showToast(res.exito ? '✅ ' + res.mensaje : '❌ ' + res.mensaje, res.exito ? 'success' : 'error'); cargarAsignacionRepartidores(); } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); cargarAsignacionRepartidores(); }
+  }
 }
+
+// ==========================================
+// GESTIÓN DE REPARTIDORES
+// ==========================================
+async function cargarListaRepartidoresGestion() {
+  loading(true);
+  try {
+    const repartidores = await gs('getListaRepartidoresCompleta');
+    loading(false);
+    renderizarListaRepartidoresGestion(repartidores);
+  } catch (e) {
+    loading(false);
+    showToast('❌ Error al cargar repartidores', 'error');
+  }
+}
+
+function renderizarListaRepartidoresGestion(repartidores) {
+  const contenedor = document.getElementById('lista_repartidores_gestion');
+  if (!repartidores || repartidores.length === 0) {
+    contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:36px;">🎉 No hay repartidores registrados. ¡Crea el primero!</p>';
+    return;
+  }
+  
+  let html = '';
+  repartidores.forEach(r => {
+    const colorEstado = r.activo ? 'var(--success)' : 'var(--danger)';
+    const textoEstado = r.activo ? '🟢 Activo' : '🔴 Inactivo';
+    const btnEstado = r.activo 
+      ? `<button class="btn btn-outline" style="padding:8px; font-size:10px; margin:0;" onclick="toggleEstadoRepartidor('${r.id}', false)">⏸️ Desactivar</button>`
+      : `<button class="btn btn-success" style="padding:8px; font-size:10px; margin:0;" onclick="toggleEstadoRepartidor('${r.id}', true)">▶️ Activar</button>`;
+    
+    html += `
+    <div class="card" style="text-align:left; font-size:12px; margin-bottom:12px; border-left: 4px solid ${colorEstado};">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div>
+          <strong style="font-size:14px; color:var(--primary);">${r.nombre}</strong>
+          <span style="display:block; font-size:11px; color:var(--text-muted);">📱 ${r.telefono}</span>
+        </div>
+        <div style="text-align:right;">
+          <span style="font-size:11px; font-weight:700; color:${colorEstado};">${textoEstado}</span>
+        </div>
+      </div>
+      <div style="background:var(--bg); padding:8px 12px; border-radius:var(--radius-sm); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:11px; color:var(--text-muted);">🔑 PIN:</span>
+        <span style="font-weight:900; color:var(--accent); letter-spacing:4px; font-size:16px;">${r.pin || '****'}</span>
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+        <button class="btn btn-primary" style="padding:10px; font-size:10px; margin:0;" onclick="reenviarPIN('${r.nombre}', '${r.telefono}', '${r.pin}')">📤 Reenviar PIN</button>
+        ${btnEstado}
+      </div>
+    </div>`;
+  });
+  
+  contenedor.innerHTML = html;
+}
+
+async function toggleEstadoRepartidor(id, nuevoEstado) {
+  loading(true);
+  try {
+    const res = await gs('actualizarEstadoRepartidor', id, nuevoEstado.toString());
+    loading(false);
+    if (res.exito) {
+      showToast('✅ Estado actualizado', 'success');
+      cargarListaRepartidoresGestion();
+    } else {
+      showToast('❌ ' + res.mensaje, 'error');
+    }
+  } catch (e) {
+    loading(false);
+    showToast('❌ Error de conexión', 'error');
+  }
+}
+
+function reenviarPIN(nombre, telefono, pin) {
+  const msg = `🌙 LUNA DELIVERY - Recordatorio 🌙%0A━━━━━━━━━━━━━━━━━━━%0AHola ${nombre},%0A%0ATu PIN de acceso es: *${pin}*%0A%0A📱 Teléfono: ${telefono}%0A🔗 Acceso: ${window.location.origin}/repartidor%0A%0A⚠️ No compartas tu PIN con nadie.%0A%0A¡Bienvenido al equipo! 🛵`;
+  window.open(`https://wa.me/52${telefono}?text=${msg}`, '_blank');
+}
+
+// ==========================================
+// MODAL NUEVO REPARTIDOR
+// ==========================================
+function abrirModalNuevoRepartidor() {
+  generarPIN();
+  document.getElementById('nuevo_rep_nombre').value = '';
+  document.getElementById('nuevo_rep_telefono').value = '';
+  document.getElementById('modal_nuevo_repartidor').classList.add('active');
+}
+
+function cerrarModalNuevoRepartidor() {
+  document.getElementById('modal_nuevo_repartidor').classList.remove('active');
+}
+
+function generarPIN() {
+  const pin = Math.floor(1000 + Math.random() * 9000).toString();
+  document.getElementById('nuevo_rep_pin').value = pin;
+}
+
+async function guardarNuevoRepartidor() {
+  const nombre = document.getElementById('nuevo_rep_nombre').value.trim();
+  const telefono = document.getElementById('nuevo_rep_telefono').value.trim();
+  const pin = document.getElementById('nuevo_rep_pin').value.trim();
+  
+  if (!nombre || !telefono || !pin) {
+    showToast('⚠️ Completa todos los campos', 'warning');
+    return;
+  }
+  
+  if (pin.length !== 4) {
+    showToast('⚠️ El PIN debe ser de 4 dígitos', 'warning');
+    return;
+  }
+  
+  loading(true);
+  try {
+    const res = await gs('crearRepartidor', nombre, telefono, pin);
+    loading(false);
+    if (res.exito) {
+      showToast('✅ ' + res.mensaje, 'success');
+      cerrarModalNuevoRepartidor();
+      const msg = `🛵 *LUNA DELIVERY* 🛵%0A━━━━━━━━━━━━━━━━━━━%0A👋 *¡Bienvenido al equipo!*%0A%0AHola *${nombre}*,%0A%0A✅ Tu cuenta de repartidor ha sido creada exitosamente.%0A%0A📱 *Tu teléfono:* ${telefono}%0A🔑 *Tu PIN de acceso:* *${pin}*%0A%0A⚠️ *IMPORTANTE:*%0A• No compartas tu PIN con nadie%0A• Para entrar, visita: ${window.location.origin}/repartidor%0A%0A💪 *¡Nos vemos en la ruta!*`;
+      window.open(`https://wa.me/52${telefono}?text=${msg}`, '_blank');
+      cargarListaRepartidoresGestion();
+    } else {
+      showToast('❌ ' + res.mensaje, 'error');
+    }
+  } catch (e) {
+    loading(false);
+    showToast('❌ Error de conexión', 'error');
+  }
+}
+
+// ==========================================
+// LÓGICA DEL REPARTIDOR
+// ==========================================
+async function entrarRepartidor() {
+  const tel = document.getElementById('rep_tel').value.trim();
+  const pin = document.getElementById('rep_pin').value.trim();
+  if (!tel || pin.length !== 4) {
+    showToast('⚠️ Ingresa teléfono y PIN de 4 dígitos', 'warning');
+    return;
+  }
+  loading(true);
+  try {
+    const res = await gs('loginRepartidor', tel, pin);
+    loading(false);
+    if (res.exito) {
+      repartidorIdActual = res.id;
+      repartidorNombreActual = res.nombre;
+      document.getElementById('rep_avatar').innerText = repartidorNombreActual.charAt(0).toUpperCase();
+      document.getElementById('rep_nombre_perfil').innerText = repartidorNombreActual;
+      document.getElementById('rep_tel_perfil').innerText = tel;
+      iniciarRastreoUbicacion();
+      ver('v_repartidor');
+      cargarPedidosRepartidor();
+      showToast('✅ Bienvenido, ' + repartidorNombreActual, 'success');
+    } else {
+      showToast('❌ ' + res.mensaje, 'error');
+    }
+  } catch (e) {
+    loading(false);
+    showToast('❌ Error de conexión', 'error');
+  }
+}
+
+function salirRepartidor() {
+  if (intervaloUbicacionRep) {
+    clearInterval(intervaloUbicacionRep);
+    intervaloUbicacionRep = null;
+  }
+  repartidorIdActual = null;
+  repartidorNombreActual = "";
+  document.getElementById('rep_tel').value = '';
+  document.getElementById('rep_pin').value = '';
+  ver('v_bienvenida');
+  showToast('👋 Sesión cerrada', 'info');
+}
+
+function cambiarTabRep(tabNombre) {
+  document.querySelectorAll('#v_repartidor .tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('#v_repartidor .modern-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab_rep_' + tabNombre).classList.add('active');
+  const tabs = ['pedidos', 'finanzas', 'perfil'];
+  const index = tabs.indexOf(tabNombre);
+  const botones = document.querySelectorAll('#v_repartidor .modern-tab');
+  if (index >= 0 && botones[index]) botones[index].classList.add('active');
+  if (tabNombre === 'pedidos') cargarPedidosRepartidor();
+  if (tabNombre === 'finanzas') cargarFinanzasRepartidor();
+}
+
+async function cargarPedidosRepartidor() {
+  if (!repartidorIdActual) return;
+  loading(true);
+  try {
+    const pedidos = await gs('getPedidosRepartidor', repartidorIdActual);
+    loading(false);
+    renderizarPedidosRepartidor(pedidos);
+  } catch (e) {
+    loading(false);
+    showToast('❌ Error al cargar pedidos', 'error');
+  }
+}
+
+function renderizarPedidosRepartidor(pedidos) {
+  const contenedor = document.getElementById('lista_pedidos_rep');
+  if (!pedidos || pedidos.length === 0) {
+    contenedor.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding:36px;">🎉 No tienes entregas asignadas por el momento.</p>';
+    return;
+  }
+  let html = '';
+  pedidos.forEach(p => {
+    let btnIniciar = '', btnFinalizar = '';
+    if (p.status === 'Pendiente') {
+      btnIniciar = '<button class="btn btn-primary" style="padding:12px; font-size:12px; margin:0;" onclick="iniciarEntregaRep(' + p.fila + ')">🛵 Iniciar Entrega</button>';
+      btnFinalizar = '<button class="btn" style="padding:12px; font-size:12px; margin:0; background:#e2e8f0; color:#94a3b8; cursor:not-allowed;" disabled>🏁 Finalizar</button>';
+    } else if (p.status === 'En Entrega') {
+      btnIniciar = '<button class="btn" style="padding:12px; font-size:12px; margin:0; background:#f59e0b; color:#fff;" onclick="detenerEntregaRep(' + p.fila + ')">⏸️ Detener</button>';
+      btnFinalizar = '<button class="btn btn-success" style="padding:12px; font-size:12px; margin:0;" onclick="finalizarEntregaRep(' + p.fila + ')">🏁 Finalizar</button>';
+    } else if (p.status === 'Entregado') {
+      btnIniciar = '<span style="font-size:11px; color:var(--success); font-weight:700;">✅ Completado</span>';
+      btnFinalizar = '<span style="font-size:11px; color:var(--success); font-weight:700;">✅ Completado</span>';
+    }
+    const celLimpio = String(p.celular || '').replace(/\D/g, '');
+    const waLink = celLimpio ? 'https://wa.me/52' + celLimpio + '?text=' + encodeURIComponent('Hola, soy tu repartidor de Luna Delivery 🛵\n\n🌙 LUNA DELIVERY 🌙\n━━━━━━━━━━━━━━\n📦 Pedido: ' + p.idPedido + '\n🏪 Marca: ' + p.marca + '\n👤 Recibe: ' + p.recibe + '\n🛵 Estatus: En ruta a tu domicilio\n━━━━━━━━━━━━━━\n📍 Rastrea tu pedido en vivo:\n🔗 ' + window.location.origin + '/r/' + p.idPedido + '\n\n⚠️ Cualquier duda o problema, comunícate directamente con nosotros:\n📞 33 1171 6677\n\n¡Gracias por elegirnos! 💜') : '#';
+    const precioRep = 50;
+    html += '<div class="card" style="text-align:left; font-size:12px; margin-bottom:14px; border-left: 4px solid ' + (p.status === 'Entregado' ? 'var(--success)' : (p.status === 'En Entrega' ? 'var(--accent)' : 'var(--warning)')) + ';">' +
+      '<div style="display:flex; justify-content:space-between; margin-bottom: 8px;">' +
+      '<div><strong style="font-size:14px; color:var(--primary);">' + p.marca + '</strong>' +
+      '<span style="display:block; font-size:12px; color:var(--text-muted); font-weight:700;">ID: ' + p.idPedido + '</span></div>' +
+      '<div style="text-align:right;"><span style="font-weight:900; color:var(--success); font-size:16px;">$' + precioRep + '.00</span>' +
+      '<span class="status-badge ' + (p.status === 'Entregado' ? 'entr' : 'pend') + '" style="display:block; margin-top:4px;">' + p.status + '</span></div></div>' +
+      '<div style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); padding:12px; border-radius:var(--radius-sm); border: 2px solid var(--border); margin-bottom:12px;">' +
+      '<p style="margin:0 0 6px 0;"><b>📍 Destino:</b> ' + (p.destino || 'Sin dirección') + '</p>' +
+      '<p style="margin:0 0 6px 0;"><b>👤 Recibe:</b> ' + (p.recibe || 'Sin nombre') + '</p>' +
+      (celLimpio ? '<p style="margin:0;"><b>📱 Celular:</b> <a href="' + waLink + '" target="_blank" class="wa-link">' + p.celular + ' 💬</a></p>' : '') +
+      '</div>' +
+      '<div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">' + btnIniciar + btnFinalizar +
+      '<button class="btn btn-outline" style="padding:12px; font-size:12px; margin:0;" onclick="abrirRutaRep(\'' + (p.destino || '').replace(/'/g, "\\'") + '\')">🗺️ Ver Ruta</button>' +
+      (celLimpio ? '<a href="' + waLink + '" target="_blank" class="btn" style="padding:12px; font-size:12px; margin:0; background:#25D366; color:#fff; text-decoration:none; display:flex; align-items:center; justify-content:center;">💬 WhatsApp</a>' : '<div></div>') +
+      '</div></div>';
+  });
+  contenedor.innerHTML = html;
+}
+
+async function iniciarEntregaRep(fila) {
+  const ok = await showConfirm("¿Iniciar entrega? El cliente podrá ver tu ubicación.");
+  if (!ok) return;
+  loading(true);
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(async (pos) => {
+      try {
+        const res = await gs('iniciarEntregaRepartidor', fila, pos.coords.latitude, pos.coords.longitude);
+        loading(false);
+        if (res.exito) {
+          showToast('✅ Entrega iniciada', 'success');
+          cargarPedidosRepartidor();
+        } else { showToast('❌ ' + res.mensaje, 'error'); }
+      } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); }
+    }, async () => {
+      loading(false);
+      const res = await gs('iniciarEntregaRepartidor', fila, null, null);
+      if (res.exito) { showToast('✅ Entrega iniciada (sin GPS)', 'warning'); cargarPedidosRepartidor(); }
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  } else {
+    loading(false);
+    showToast('❌ Tu dispositivo no soporta GPS', 'error');
+  }
+}
+
+async function detenerEntregaRep(fila) {
+  const motivo = prompt("⚠️ Motivo de la detención (ej: Cliente no contesta, dirección incorrecta):");
+  if (!motivo) return;
+  loading(true);
+  try {
+    const res = await gs('detenerEntregaRepartidor', fila, motivo);
+    loading(false);
+    if (res.exito) { showToast('✅ Entrega detenida y regresada a pendiente', 'warning'); cargarPedidosRepartidor(); }
+    else { showToast('❌ ' + res.mensaje, 'error'); }
+  } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); }
+}
+
+async function finalizarEntregaRep(fila) {
+  const ok = await showConfirm("¿Confirmar que el pedido fue entregado al cliente?");
+  if (!ok) return;
+  loading(true);
+  try {
+    const res = await gs('finalizarEntregaRepartidor', fila);
+    loading(false);
+    if (res.exito) {
+      showToast('🎉 ¡Entrega completada! +$50.00', 'success');
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+      cargarPedidosRepartidor();
+    } else { showToast('❌ ' + res.mensaje, 'error'); }
+  } catch (e) { loading(false); showToast('❌ Error de conexión', 'error'); }
+}
+
+function abrirRutaRep(destino) {
+  if (!destino) { showToast('⚠️ No hay dirección de destino', 'warning'); return; }
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const url = 'https://www.google.com/maps/dir/?api=1&origin=' + pos.coords.latitude + ',' + pos.coords.longitude + '&destination=' + encodeURIComponent(destino);
+      window.open(url, '_blank');
+    }, () => {
+      const url = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino);
+      window.open(url, '_blank');
+    });
+  } else {
+    const url = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(destino);
+    window.open(url, '_blank');
+  }
+}
+
+async function cargarFinanzasRepartidor() {
+  if (!repartidorIdActual) return;
+  loading(true);
+  try {
+    const pedidos = await gs('getPedidosRepartidor', repartidorIdActual);
+    loading(false);
+    const hoy = new Date().toDateString();
+    let gananciaHoy = 0;
+    let entregasHoy = 0;
+    let historialHtml = '';
+    const entregados = pedidos.filter(p => p.status === 'Entregado');
+    entregados.forEach(p => {
+      const fechaPedido = p.creado_en ? new Date(p.creado_en).toDateString() : '';
+      if (fechaPedido === hoy) { gananciaHoy += 50; entregasHoy += 1; }
+      const fechaFormateada = p.creado_en ? new Date(p.creado_en).toLocaleTimeString('es-MX', {hour: '2-digit', minute:'2-digit'}) : '';
+      historialHtml += '<div style="display:flex; justify-content:space-between; padding:10px; border-bottom:1px solid var(--border); font-size:12px;">' +
+        '<div><div style="font-weight:700;">' + p.marca + '</div>' +
+        '<div style="font-size:10px; color:var(--text-muted);">ID: ' + p.idPedido + ' • ' + fechaFormateada + '</div></div>' +
+        '<div style="font-weight:900; color:var(--success);">+$50.00</div></div>';
+    });
+    document.getElementById('rep_ganado_hoy').innerText = gananciaHoy;
+    document.getElementById('rep_entregas_hoy').innerText = entregasHoy;
+    document.getElementById('lista_historial_rep').innerHTML = historialHtml || '<p style="text-align:center; color:var(--text-muted); padding:20px;">Sin entregas completadas aún.</p>';
+  } catch (e) { loading(false); showToast('❌ Error al cargar finanzas', 'error'); }
+}
+
+function iniciarRastreoUbicacion() {
+  if (intervaloUbicacionRep) clearInterval(intervaloUbicacionRep);
+  enviarUbicacionRepartidor();
+  intervaloUbicacionRep = setInterval(enviarUbicacionRepartidor, 15000);
+}
+
+function enviarUbicacionRepartidor() {
+  if (!repartidorIdActual || !navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      await gs('actualizarUbicacionRepartidor', repartidorIdActual, pos.coords.latitude, pos.coords.longitude);
+    } catch (e) { console.error("Error enviando ubicación:", e); }
+  }, (err) => { console.error("Error de GPS:", err); }, { enableHighAccuracy: true, timeout: 10000 });
 }
 </script>
 
-<!-- ========================================== -->
-<!-- ✅ SCRIPTS DE NOTIFICACIONES PUSH (CORREGIDOS) -->
-<!-- ========================================== -->
 <script>
 if ('serviceWorker' in navigator) {
 const modo = document.getElementById('modo_arranque_servidor')?.getAttribute('data-modo') || 'cliente';
@@ -2077,10 +2511,8 @@ navigator.serviceWorker.register(swFile)
 
 <script>
 const modoActual = document.getElementById('modo_arranque_servidor')?.getAttribute('data-modo');
-
 if (modoActual === 'admin' && 'serviceWorker' in navigator && 'PushManager' in window) {
 const VAPID_PUBLIC_KEY = 'BFnCZ2Xk4P41E_DcTrXr4LiTGT5EtGS6Dwonf40bHraPRDr2VeiZy_NtkwLbpa1QkO_JfIPr1stu7Z_6phgrI6g';
-
 function urlBase64ToUint8Array(base64String) {
 const padding = '='.repeat((4 - base64String.length % 4) % 4);
 const base64 = (base64String + padding).replace(/\-/g, '+').replace(/_/g, '/');
@@ -2089,31 +2521,25 @@ const outputArray = new Uint8Array(rawData.length);
 for (let i = 0; i < rawData.length; ++i) { outputArray[i] = rawData.charCodeAt(i); }
 return outputArray;
 }
-
 async function solicitarPermisoNotificaciones() {
 try {
 const permission = await Notification.requestPermission();
 console.log('Permiso de notificación:', permission);
-
 if (permission === 'granted') {
 console.log('✅ Permiso concedido. Registrando suscripción...');
 const registration = await navigator.serviceWorker.ready;
 const existingSubscription = await registration.pushManager.getSubscription();
-
 if (existingSubscription) {
 console.log('⚠️ Ya existe una suscripción previa. Eliminando...');
 await existingSubscription.unsubscribe();
 console.log('✅ Suscripción anterior eliminada');
 }
-
 const subscription = await registration.pushManager.subscribe({
 userVisibleOnly: true,
 applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
 });
-
 const subData = subscription.toJSON();
 console.log('Suscripción generada:', subData);
-
 const response = await fetch('/api/guardarSuscripcionPush', {
 method: 'POST',
 headers: { 'Content-Type': 'application/json' },
@@ -2123,31 +2549,16 @@ p256dh: subData.keys.p256dh,
 auth: subData.keys.auth
 })
 });
-
 if (response.ok) {
 console.log('✅ Suscripción guardada en el servidor.');
 showToast('🔔 Notificaciones activadas correctamente', 'success');
-} else {
-console.error('❌ Error al guardar en el servidor');
+} else { console.error('❌ Error al guardar en el servidor'); }
+} else { console.log('⚠️ Permiso de notificaciones denegado.'); showToast('⚠️ Permiso denegado. Actívalo en la configuración de tu navegador', 'warning'); }
+} catch (error) { console.error('❌ Error al configurar notificaciones push:', error); showToast('❌ Error al configurar notificaciones', 'error'); }
 }
-} else {
-console.log('⚠️ Permiso de notificaciones denegado.');
-showToast('⚠️ Permiso denegado. Actívalo en la configuración de tu navegador', 'warning');
-}
-} catch (error) {
-console.error('❌ Error al configurar notificaciones push:', error);
-showToast('❌ Error al configurar notificaciones', 'error');
-}
-}
-
-// Intentar automáticamente al cargar (con delay para asegurar que el SW esté listo)
 setTimeout(solicitarPermisoNotificaciones, 2000);
-
-// ✅ Función global para el botón manual en la pestaña "Más"
 window.probarNotificacionManual = async function() {
 await solicitarPermisoNotificaciones();
-
-// Si ya tiene permiso, mostrar una notificación local de prueba inmediata
 if (Notification.permission === 'granted') {
 const reg = await navigator.serviceWorker.ready;
 await reg.showNotification('🔔 ¡Prueba de Luna Delivery!', {

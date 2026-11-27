@@ -2,6 +2,7 @@ import os
 import json
 import random
 import math
+import uuid
 import requests
 from datetime import datetime, timedelta
 from flask import Flask, render_template, jsonify, request, send_from_directory
@@ -38,10 +39,6 @@ VAPID_CLAIMS = {
 # FUNCIÓN HELPER: GEOCODIFICAR CON MAPBOX
 # ==========================================
 def geocodificar_con_mapbox(direccion_completa):
-    """
-    Convierte una dirección de texto en coordenadas GPS usando Mapbox
-    Retorna: (latitud, longitud) o (None, None) si falla
-    """
     try:
         direccion_limpia = direccion_completa.strip()
         if not direccion_limpia:
@@ -210,12 +207,10 @@ def api_registrar_marca():
     try:
         data = json.loads(request.args.get('arg0', '{}'))
         
-        # NUEVO: Si vienen coordenadas del frontend (Mapbox), usarlas directamente
         lat = data.get('lat')
         lng = data.get('lng')
         direccion = data.get('direccion_completa', '')
         
-        # Si NO vienen coordenadas, geocodificar la dirección (compatibilidad con marcas viejas)
         if not lat or not lng:
             if data.get('calle'):
                 direccion_completa = f"{data.get('calle', '')}, {data.get('colonia', '')}, CP {data.get('cp', '')}, {data.get('mun', '')}, Jalisco, Mexico"
@@ -554,6 +549,14 @@ def api_get_lista_repartidores():
     except Exception:
         return jsonify({"result": []})
 
+@app.route('/api/getListaRepartidoresCompleta', methods=['GET'])
+def api_get_lista_repartidores_completa():
+    try:
+        response = supabase.table('repartidores').select('*').execute()
+        return jsonify({"result": response.data})
+    except Exception:
+        return jsonify({"result": []})
+
 @app.route('/api/asignarPedidoRepartidor', methods=['GET'])
 def api_asignar_pedido_repartidor():
     fila = request.args.get('arg0', '')
@@ -570,6 +573,49 @@ def api_quitar_asignacion():
     try:
         supabase.table('pedidos').update({"repartidor_id": None}).eq('id', int(fila)).execute()
         return jsonify({"result": {"exito": True, "mensaje": "Asignación quitada correctamente"}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/crearRepartidor', methods=['GET'])
+def api_crear_repartidor():
+    nombre = request.args.get('arg0', '').strip()
+    telefono = request.args.get('arg1', '').strip()
+    pin = request.args.get('arg2', '').strip()
+    
+    if not nombre or not telefono or len(pin) != 4:
+        return jsonify({"result": {"exito": False, "mensaje": "Datos incompletos o PIN inválido"}})
+    
+    if not telefono.isdigit() or len(telefono) < 10:
+        return jsonify({"result": {"exito": False, "mensaje": "Teléfono inválido"}})
+    
+    try:
+        existente = supabase.table('repartidores').select('id').eq('telefono', telefono).execute()
+        if existente.data and len(existente.data) > 0:
+            return jsonify({"result": {"exito": False, "mensaje": "Ya existe un repartidor con ese teléfono"}})
+        
+        nuevo_id = str(uuid.uuid4())[:8]
+        
+        supabase.table('repartidores').insert({
+         "id": nuevo_id,
+          "nombre": nombre,
+          "telefono": telefono,
+          "pin": pin,
+          "pin_hash": pin,  # ← AGREGAR ESTA LÍNEA
+          "activo": True
+        }).execute()
+        
+        return jsonify({"result": {"exito": True, "mensaje": "Repartidor creado exitosamente", "id": nuevo_id}})
+    except Exception as e:
+        print(f"❌ Error en crearRepartidor: {e}")
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/actualizarEstadoRepartidor', methods=['GET'])
+def api_actualizar_estado_repartidor():
+    repartidor_id = request.args.get('arg0', '')
+    activo = request.args.get('arg1', 'true').lower() == 'true'
+    try:
+        supabase.table('repartidores').update({"activo": activo}).eq('id', repartidor_id).execute()
+        return jsonify({"result": {"exito": True, "mensaje": "Estado actualizado"}})
     except Exception as e:
         return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
 
@@ -856,7 +902,6 @@ def calcular_distancia_por_carretera(lat_origen, lon_origen, lat_destino, lon_de
     except Exception:
         pass
     
-    # Fallback: distancia en línea recta (Haversine)
     R = 6371.0
     lat1_rad, lon1_rad = math.radians(lat_origen), math.radians(lon_origen)
     lat2_rad, lon2_rad = math.radians(lat_destino), math.radians(lon_destino)
@@ -879,9 +924,6 @@ def api_calcular_precio():
         if 'hane' in marca_norm and 'beauty' in marca_norm:
             return jsonify({"result": {"precio": 90, "km": 0, "origen": "Fijo", "tarifaEspecial": True}})
         
-        # ==========================================
-        # OBTENER COORDENADAS DEL ORIGEN
-        # ==========================================
         lat_origen = None
         lng_origen = None
         origen_texto = ""
@@ -890,7 +932,6 @@ def api_calcular_precio():
         destino_texto = ""
         
         if tipo_origen == "hub":
-            # Coordenadas fijas del Hub Luna
             lat_origen = 20.6736
             lng_origen = -103.3942
             origen_texto = "Manuel M. Dieguez 236, Jocotan, Zapopan, Jalisco, Mexico"
@@ -901,25 +942,21 @@ def api_calcular_precio():
             destino_texto = destino_input + ", Jalisco, Mexico"
         
         elif tipo_origen == "recibir":
-            # Modo "Recibir": El origen es el proveedor (coordenadas del frontend)
             if lat_destino_input and lng_destino_input:
                 lat_origen = float(lat_destino_input)
                 lng_origen = float(lng_destino_input)
                 origen_texto = destino_input
             
-            # El destino es la tienda de la marca
             marca_response = supabase.table('marcas').select('id, calle, colonia, cp, municipio, marca_lat, marca_lng').ilike('nombre', marca).execute()
             if marca_response.data:
                 m = marca_response.data[0]
                 destino_texto = f"{m.get('calle', '')}, {m.get('colonia', '')}, CP {m.get('cp', '')}, {m.get('municipio', '')}, Jalisco, Mexico"
                 
-                # Usar coordenadas guardadas de la marca
                 if m.get('marca_lat') and m.get('marca_lng'):
                     lat_destino = float(m['marca_lat'])
                     lng_destino = float(m['marca_lng'])
                     print(f"✅ Usando coordenadas guardadas de la marca: ({lat_destino}, {lng_destino})")
                 else:
-                    # Geocodificar al vuelo y guardar
                     lat_destino, lng_destino = geocodificar_con_mapbox(destino_texto)
                     if lat_destino and lng_destino:
                         supabase.table('marcas').update({
@@ -930,20 +967,17 @@ def api_calcular_precio():
             else:
                 return jsonify({"result": {"precio": "Marca no registrada", "km": 0}})
         
-        else:  # tipo_origen == "marca"
-            # Modo "Enviar": El origen es la tienda de la marca
+        else:
             marca_response = supabase.table('marcas').select('id, calle, colonia, cp, municipio, marca_lat, marca_lng').ilike('nombre', marca).execute()
             if marca_response.data:
                 m = marca_response.data[0]
                 origen_texto = f"{m.get('calle', '')}, {m.get('colonia', '')}, CP {m.get('cp', '')}, {m.get('municipio', '')}, Jalisco, Mexico"
                 
-                # Usar coordenadas guardadas de la marca
                 if m.get('marca_lat') and m.get('marca_lng'):
                     lat_origen = float(m['marca_lat'])
                     lng_origen = float(m['marca_lng'])
                     print(f"✅ Usando coordenadas guardadas de la marca: ({lat_origen}, {lng_origen})")
                 else:
-                    # Geocodificar al vuelo y guardar
                     lat_origen, lng_origen = geocodificar_con_mapbox(origen_texto)
                     if lat_origen and lng_origen:
                         supabase.table('marcas').update({
@@ -956,11 +990,7 @@ def api_calcular_precio():
             
             destino_texto = destino_input + ", Jalisco, Mexico"
         
-        # ==========================================
-        # OBTENER COORDENADAS DEL DESTINO
-        # ==========================================
         if tipo_origen != "recibir":
-            # Para modo "enviar", el destino viene del frontend (Mapbox)
             if lat_destino_input and lng_destino_input:
                 try:
                     lat_destino = float(lat_destino_input)
@@ -969,24 +999,17 @@ def api_calcular_precio():
                 except:
                     lat_destino, lng_destino = geocodificar_con_mapbox(destino_texto)
             else:
-                # Fallback: geocodificar texto
                 lat_destino, lng_destino = geocodificar_con_mapbox(destino_texto)
         
-        # ==========================================
-        # CALCULAR DISTANCIA
-        # ==========================================
         if lat_origen and lng_origen and lat_destino and lng_destino:
             km_reales = calcular_distancia_por_carretera(lat_origen, lng_origen, lat_destino, lng_destino)
             print(f"✅ Distancia calculada: {km_reales:.2f} km")
         else:
             print(f"⚠️ Faltan coordenadas. Origen: ({lat_origen}, {lng_origen}), Destino: ({lat_destino}, {lng_destino})")
-            km_reales = 5.0  # Valor por defecto más razonable
+            km_reales = 5.0
         
         km_cobrar = math.floor(km_reales)
         
-        # ==========================================
-        # BUSCAR TARIFA
-        # ==========================================
         es_premium = any(p in marca_norm for p in ['vsbeauty', 'aleayala', 'alejoyeria'])
         tabla_tarifas = 'tarifas_premiun' if es_premium else 'tarifas_generales'
         
@@ -1162,7 +1185,6 @@ def api_get_direccion_tienda():
         if response.data:
             row = response.data[0]
             direccion = row.get('calle', '')
-            # Si la dirección ya viene completa de Mapbox, usarla tal cual
             if ',' in direccion and 'jalisco' in direccion.lower():
                 direccion_completa = direccion
             else:
@@ -1249,6 +1271,106 @@ def api_get_marcas_con_deuda():
         return jsonify({"result": marcas_nombres})
     except Exception as e:
         return jsonify({"result": []})
+
+# ==========================================
+# 12.5 APIs PARA REPARTIDORES (Login + Operaciones)
+# ==========================================
+@app.route('/api/loginRepartidor', methods=['GET'])
+def api_login_repartidor():
+    telefono = request.args.get('arg0', '').strip()
+    pin = request.args.get('arg1', '').strip()
+    try:
+        response = supabase.table('repartidores').select('*').eq('telefono', telefono).eq('pin', pin).eq('activo', True).execute()
+        if response.data and len(response.data) > 0:
+            rep = response.data[0]
+            return jsonify({"result": {"exito": True, "id": rep['id'], "nombre": rep['nombre']}})
+        return jsonify({"result": {"exito": False, "mensaje": "Teléfono o PIN incorrectos, o cuenta inactiva."}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/getPedidosRepartidor', methods=['GET'])
+def api_get_pedidos_repartidor():
+    repartidor_id = request.args.get('arg0', '').strip()
+    try:
+        response = supabase.table('pedidos').select('*').eq('repartidor_id', repartidor_id).neq('status', 'Cancelado').order('creado_en', desc=True).execute()
+        
+        pedidos = []
+        for row in response.data:
+            marca_nombre = "Desconocida"
+            if row.get('marca_id'):
+                marca_resp = supabase.table('marcas').select('nombre').eq('id', row['marca_id']).execute()
+                if marca_resp.data:
+                    marca_nombre = marca_resp.data[0].get('nombre', 'Desconocida')
+            
+            pedidos.append({
+                "fila": row.get('id'),
+                "idPedido": row.get('token', 'Sin ID'),
+                "marca": marca_nombre,
+                "destino": row.get('destino', ''),
+                "recibe": row.get('recibe_nombre', ''),
+                "celular": row.get('recibe_celular', ''),
+                "status": row.get('status', 'Pendiente'),
+                "creado_en": row.get('creado_en', '')
+            })
+        return jsonify({"result": pedidos})
+    except Exception as e:
+        return jsonify({"result": {"error": str(e)}}), 500
+
+@app.route('/api/iniciarEntregaRepartidor', methods=['GET'])
+def api_iniciar_entrega_repartidor():
+    fila = request.args.get('arg0', '')
+    lat = request.args.get('arg1', '')
+    lng = request.args.get('arg2', '')
+    try:
+        supabase.table('pedidos').update({
+            "status": "En Entrega",
+            "lat": float(lat) if lat else None,
+            "lng": float(lng) if lng else None
+        }).eq('id', int(fila)).execute()
+        
+        return jsonify({"result": {"exito": True, "mensaje": "Entrega iniciada"}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/detenerEntregaRepartidor', methods=['GET'])
+def api_detener_entrega_repartidor():
+    fila = request.args.get('arg0', '')
+    motivo = request.args.get('arg1', 'Sin motivo especificado')
+    try:
+        supabase.table('pedidos').update({
+            "status": "Pendiente",
+            "lat": None,
+            "lng": None
+        }).eq('id', int(fila)).execute()
+        return jsonify({"result": {"exito": True, "mensaje": "Entrega detenida y regresada a Pendiente"}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/finalizarEntregaRepartidor', methods=['GET'])
+def api_finalizar_entrega_repartidor():
+    fila = request.args.get('arg0', '')
+    try:
+        supabase.table('pedidos').update({
+            "status": "Entregado"
+        }).eq('id', int(fila)).execute()
+        return jsonify({"result": {"exito": True, "mensaje": "¡Pedido entregado con éxito!"}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
+
+@app.route('/api/actualizarUbicacionRepartidor', methods=['GET'])
+def api_actualizar_ubicacion_repartidor():
+    repartidor_id = request.args.get('arg0', '')
+    lat = request.args.get('arg1', '')
+    lng = request.args.get('arg2', '')
+    try:
+        supabase.table('repartidores').update({
+            "lat_actual": float(lat) if lat else None,
+            "lng_actual": float(lng) if lng else None,
+            "ultima_ubicacion": datetime.now().isoformat()
+        }).eq('id', int(repartidor_id)).execute()
+        return jsonify({"result": {"exito": True}})
+    except Exception as e:
+        return jsonify({"result": {"exito": False, "mensaje": str(e)}}), 500
 
 # ==========================================
 # 13. INICIAR SERVIDOR
